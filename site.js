@@ -1,9 +1,37 @@
 /* Kyokushin Karate Coffs Harbour: small enhancements. The site works fully without this file. */
 (function () {
   var root = document.documentElement;
+  root.classList.add('js-nav');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canObserve = 'IntersectionObserver' in window;
   if (canObserve) root.classList.add('js');
+  // Visitors whose device is set to "reduce motion" (very common on Windows and Mac) get calm, fade-only
+  // animations: no sliding, zooming, parallax or counting. Everyone else gets the full effects.
+  if (reduce) root.classList.add('calm');
+
+  function setupMenu() {
+    var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav'), bar = document.querySelector('.bar');
+    if (!btn || !nav || !bar) return;
+    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) bar.classList.remove('is-hidden'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+    // Slide the bar away on scroll down, bring it (and the Menu button) back on scroll up.
+    var lastY = window.pageYOffset, ticking = false;
+    function onScroll() {
+      var y = Math.max(0, window.pageYOffset), dy = y - lastY;
+      bar.classList.toggle('is-scrolled', y > 8);
+      if (y < 80) { bar.classList.remove('is-hidden'); }
+      else if (dy > 6 && !nav.classList.contains('open')) { bar.classList.add('is-hidden'); }
+      else if (dy < -6) { bar.classList.remove('is-hidden'); }
+      if (Math.abs(dy) > 6 || y < 80) lastY = y;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); } }, { passive: true });
+    bar.addEventListener('focusin', function () { bar.classList.remove('is-hidden'); });
+    onScroll();
+  }
 
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
@@ -13,10 +41,10 @@
   /* ---------- Scroll reveal ---------- */
   var REVEAL =
     '.section-head, .trio article, .day, .ladder-title, .ladder, .ladder-note, .fees-wrap, .extras, ' +
-    '.visit > div, .trial-form, .about-facts, .about-text, .gallery figure, .page-cta, .card, .where, footer .osu';
+    '.visit > div, .plan, .shop-item, .seo-grid, .seo-links, .pay-note, .trial-form, .about-facts, .about-text, .gallery figure, .page-cta, .card, .where, footer .osu';
 
   function setupReveal() {
-    if (!canObserve || reduce) return;
+    if (!canObserve) return;
     var targets = Array.prototype.slice.call(document.querySelectorAll(REVEAL));
 
     function settle(el) {
@@ -56,7 +84,7 @@
 
   /* ---------- Section rules draw across as each section arrives ---------- */
   function setupRules() {
-    if (!canObserve || reduce) return;
+    if (!canObserve) return;
     var sections = document.querySelectorAll('main section');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -69,7 +97,7 @@
   /* ---------- Prices count up when they scroll into view ---------- */
   function prepCounters() {
     if (!canObserve || reduce) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.fees-wrap td, .extras dd'), function (cell) {
+    Array.prototype.forEach.call(document.querySelectorAll('.fees-wrap td, .extras dd, .plan .price, .shop-item .price'), function (cell) {
       var node = cell.firstChild;
       if (!node || node.nodeType !== 3) return;
       var m = /^\s*\$(\d+)/.exec(node.nodeValue);
@@ -101,11 +129,13 @@
 
   /* ---------- Scroll progress bar and hero parallax ---------- */
   function setupScrollFx() {
-    if (reduce) return;
-    var bar = document.createElement('div');
-    bar.className = 'scroll-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
+    var bar = null;
+    if (!reduce) {
+      bar = document.createElement('div');
+      bar.className = 'scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+    }
 
     var hero = document.querySelector('.hero');
     var kanji = hero && hero.querySelector('.kanji');
@@ -118,11 +148,13 @@
       var y = window.pageYOffset || document.documentElement.scrollTop;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      bar.style.transform = 'scaleX(' + p + ')';
-      bar.style.opacity = max > 0 && y > 4 ? '1' : '0';
+      if (bar) {
+        bar.style.transform = 'scaleX(' + p + ')';
+        bar.style.opacity = max > 0 && y > 4 ? '1' : '0';
+      }
 
       if (kanji && caption) {
-        if (wide.matches) {
+        if (wide.matches && !reduce) {
           var h = hero.offsetHeight || 1;
           var shift = Math.min(y, h) * 0.28;
           var fade = 1 - Math.min(1, y / h) * 0.65;
@@ -225,5 +257,5 @@
     }, { passive: true });
   }
 
-  ready(function () { prepCounters(); setupReveal(); setupRules(); setupScrollFx(); setupViewer(); });
+  ready(function () { prepCounters(); setupReveal(); setupRules(); setupScrollFx(); setupViewer(); setupMenu(); });
 })();
