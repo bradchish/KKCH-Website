@@ -1,3 +1,71 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+# One URL per page: send the old .html addresses to the clean URLs
+# that the canonical tags and sitemap already use.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/photos.html"
+  to = "/photos"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pay.html"
+  to = "/pay"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/karate-classes-coffs-harbour.html"
+  to = "/karate-classes-coffs-harbour"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kids-karate-coffs-harbour.html"
+  to = "/kids-karate-coffs-harbour"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/martial-arts-coffs-harbour.html"
+  to = "/martial-arts-coffs-harbour"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/class-stances.jpg"
+  to = "/karate-classes-coffs-harbour.jpg"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kids-class.jpg"
+  to = "/kids-karate-coffs-harbour.jpg"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kicking-drill.jpg"
+  to = "/martial-arts-coffs-harbour.jpg"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/bowing-in.jpg"
+  to = "/kyokushin-karate-coffs-harbour.jpg"
+  status = 301
+  force = true

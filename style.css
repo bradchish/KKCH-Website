@@ -479,7 +479,7 @@
   .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .plan { background: var(--surface); padding: 28px; display: grid; gap: 10px; align-content: start; }
   .plan .who { font-weight: 700; color: var(--accent-ink); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; }
-  .plan h4, .shop-item h4 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
+  .plan h3, .shop-item h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
   .plan .price, .shop-item .price { font-family: var(--font-display); font-weight: 800; font-size: 4rem; line-height: 1; font-variant-numeric: tabular-nums; margin-top: 6px; }
   .plan .price small { font-family: var(--font-body); font-weight: 500; font-size: 0.9rem; color: var(--muted); margin-left: 8px; }
   .plan .detail, .shop-item .detail { color: var(--muted); font-size: 1rem; }
@@ -487,7 +487,7 @@
   .pay-note { margin-top: 32px; color: var(--muted); font-size: 0.95rem; }
   .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
   .shop-item { border: 1px solid var(--rule); padding: 24px; display: grid; gap: 8px; align-content: start; }
-  .shop-item h4 { font-size: 1.6rem; }
+  .shop-item h3 { font-size: 1.6rem; }
   .shop-item .price { font-size: 2.6rem; }
   .shop-item .status { margin-top: 6px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .shop-item .btn { justify-self: start; margin-top: 8px; }
