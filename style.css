@@ -555,6 +555,32 @@
   @media (max-width: 860px) { .map-frame { aspect-ratio: 4 / 5; } }
   @media (prefers-reduced-motion: no-preference) { .cart { animation: cart-in 0.25s ease both; } @keyframes cart-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
 
+  /* ---------- Bank transfer and PayID ---------- */
+  .bank-box { border: 2px solid var(--accent); background: var(--surface); padding: 28px; margin-bottom: 48px; display: grid; gap: 14px; }
+  .bank-box h2 { margin: 0; font-size: 2.2rem; }
+  .bank-box > p { margin: 0; color: var(--muted); }
+  .bank-details { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid var(--rule); }
+  .bank-details div { padding: 14px 18px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: -1px 0 0 -1px; display: grid; gap: 6px; }
+  .bank-details dt { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .bank-details dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .bank-details.compact { grid-template-columns: minmax(0, 1fr); }
+  .bank-details.compact div { padding: 10px 14px; }
+  .bank-details.compact dd { font-size: 1.05rem; }
+  .copy-btn { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule); background: transparent; color: var(--fg); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .copy-btn:hover { background: var(--fg); color: var(--bg); }
+  .bank-small { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .pay-method { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; }
+  .pay-method legend { font-weight: 700; margin-bottom: 8px; }
+  .pay-method label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); cursor: pointer; }
+  .pay-method label:has(input:checked) { border-color: var(--accent); background: var(--surface); }
+  .pay-method input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+  .pay-method span { display: grid; gap: 2px; }
+  .pay-method small { color: var(--muted); font-size: 0.85rem; }
+  .cart-bank { display: grid; gap: 12px; }
+  .cart-bank[hidden], .cart-foot .btn[hidden] { display: none; }
+  .cart-bank p { margin: 0; }
+  .cart-foot { overflow-y: auto; max-height: 75vh; }
+
   /* ---------- Cart button sits above the "Powered by Netlify" badge ---------- */
   .cart-fab { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   .cart-foot { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }

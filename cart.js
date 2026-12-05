@@ -43,6 +43,8 @@
     $('cartEmpty').hidden = cart.length > 0;
     $('cartTotal').textContent = money(total());
     $('checkoutBtn').disabled = cart.length === 0;
+    $('cartBankTotal').textContent = money(total());
+    if (!cart.length) { $('cartBank').hidden = true; $('checkoutBtn').hidden = false; }
     var n = count();
     $('cartCount').textContent = n;
     $('cartCount').hidden = n === 0;
@@ -73,8 +75,44 @@
 
   function showError(msg) { var e = $('cartError'); e.textContent = msg; e.hidden = !msg; }
 
+  function method() {
+    var r = document.querySelector('input[name="payMethod"]:checked');
+    return r ? r.value : 'bank';
+  }
+  function updateMethod() {
+    var bank = method() === 'bank';
+    $('checkoutBtn').textContent = bank ? 'Show bank details' : 'Checkout with Stripe';
+    $('checkoutBtn').hidden = bank && !$('cartBank').hidden;
+    $('cartSmall').textContent = bank
+      ? 'Pay from your banking app. Prices are in AUD.'
+      : 'You will enter the student\'s name and your email on the Stripe page. Card payments go through Stripe. Prices are in AUD.';
+    if (!bank) $('cartBank').hidden = true;
+    showError('');
+  }
+  function showBank() {
+    if (!cart.length) return;
+    $('cartBank').hidden = false;
+    $('checkoutBtn').hidden = true;
+  }
+  function bankDone() {
+    cart = []; save(); render();
+    $('cartBank').hidden = true; updateMethod(); closeCart();
+    var b = $('payBanner');
+    b.textContent = 'Thank you. Once your transfer arrives we will match it to the student\'s name. Osu!';
+    b.className = 'pay-banner ok'; b.hidden = false;
+    b.scrollIntoView({ block: 'center' });
+  }
+  function copyText(btn) {
+    var text = btn.getAttribute('data-copy');
+    var done = function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  }
+
   function checkout() {
     if (!cart.length) return;
+    if (method() === 'bank') { showBank(); return; }
     var btn = $('checkoutBtn');
     btn.disabled = true; btn.textContent = 'Taking you to Stripe…'; showError('');
     fetch('/.netlify/functions/checkout', {
@@ -88,7 +126,7 @@
       throw new Error(res.d.error || 'Checkout is not available right now.');
     }).catch(function (e) {
       showError((e && e.message ? e.message : 'Checkout is not available right now.') +
-        ' You can still use "Pay for this item only" on each item, or pay at the dojo.');
+        ' You can pay by bank transfer or PayID instead, or use "Pay this item by card" on each item.');
       btn.disabled = false; btn.textContent = 'Checkout with Stripe';
     });
   }
@@ -123,6 +161,8 @@
         setTimeout(function () { add.textContent = old; }, 1200);
         return;
       }
+      var cp = ev.target.closest && ev.target.closest('.copy-btn');
+      if (cp) { copyText(cp); return; }
       var act = ev.target.getAttribute && ev.target.getAttribute('data-act');
       if (act) {
         var li = ev.target.closest('li'), id2 = li && li.getAttribute('data-id');
@@ -136,7 +176,9 @@
     $('cartScrim').addEventListener('click', closeCart);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('cart').hidden) { closeCart(); $('cartOpen').focus(); } });
     $('checkoutBtn').addEventListener('click', checkout);
-    render();
+    $('bankDoneBtn').addEventListener('click', bankDone);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="payMethod"]'), function (r) { r.addEventListener('change', updateMethod); });
+    render(); updateMethod();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
