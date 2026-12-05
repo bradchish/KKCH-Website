@@ -607,6 +607,10 @@
   .seo-text h2 { font-size: 2rem; margin: 32px 0 12px; }
   .seo-text h2:first-child { margin-top: 0; }
   .seo-text p { margin-bottom: 14px; }
+  .seo-text h3 { font-size: 1.4rem; margin: 24px 0 8px; }
+  .seo-text ul, .seo-text ol { margin: 0 0 14px; padding-left: 1.3em; }
+  .seo-text li { margin-bottom: 8px; }
+  .section-head + .page-cta { margin: 0 0 40px; }
   .seo-photo { margin: 0; }
   .seo-photo img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; }
   .seo-links { display: grid; gap: 12px; margin-top: 28px; }
