@@ -648,3 +648,13 @@
   body { margin: 0; }
   .js-nav .bar nav { right: max(16px, env(safe-area-inset-right, 0px)); }
   @media (max-width: 560px) { .js-nav .bar nav { right: 0; left: 0; width: auto; } }
+
+/* ---------- KyuConnect parent app band ---------- */
+.kc-band { background: var(--surface); }
+.kc-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 32px 56px; align-items: center; }
+.kc-text h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 18px; }
+.kc-text p:not(.eyebrow) { color: var(--muted); }
+.kc-text .actions { margin-top: 28px; }
+.kc-phone { margin: 0; justify-self: center; }
+.kc-phone img { display: block; width: 230px; max-width: 100%; height: auto; border-radius: 30px; box-shadow: 0 0 0 8px #15191C, 0 24px 50px rgba(0, 0, 0, 0.25); }
+@media (max-width: 860px) { .kc-grid { grid-template-columns: minmax(0, 1fr); } .kc-phone img { width: 200px; } }
